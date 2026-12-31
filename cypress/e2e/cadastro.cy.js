@@ -14,7 +14,7 @@ describe('US-012-Funcionalidade: Cadastro de membros', () => {
     cy.preecherCadastro('Kledson', 'Barreto', email, '1191112349876', '#@Teste10')
   });
 
-  it.only('Deve validar mensagem de erro com o campo nome inválido', () => {
+  it('Deve validar mensagem de erro com o campo nome inválido', () => {
     cy.preecherCadastro('Kledson20', 'Barreto', 'kledbar202@gmail.com', '1191112349876', '#@Teste10')
     cy.get('#signup-response').should('contain.text', 'Nome deve conter apenas caracteres alfabéticos')
   });
