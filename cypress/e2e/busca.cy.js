@@ -34,7 +34,7 @@ describe('US-001-Funcionalidade: Busca de filmes', () => {
         cy.get('#search-input').type('Matrix')
         cy.get('#search-button').click()
         cy.wait('@buscaFilme').its('request.query.s').should('eq', 'Matrix')
-        cy.get('#results-section').should('contain.text', 'The Matrix')
+        cy.get('#results-section').should('contain.text', 'The Matrixhkhkhkhkh')
     });
 
     it('Deve buscar filme com sucesso de uma lista', () => {
