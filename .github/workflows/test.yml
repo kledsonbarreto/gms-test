@@ -1,0 +1,47 @@
+name: End-to-end tests
+on: push
+permissions:
+  contents: read
+jobs:
+  cypress-run:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 15
+    env:
+      # Pasta onde cypress/servidores procura o site e a API
+      GMS_DIR: ${{ github.workspace }}/projetos
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+      - name: Checkout do site
+        uses: actions/checkout@v7
+        with:
+          repository: EBAC-QE/golden-movie-studio
+          path: projetos/golden-movie-studio
+      - name: Checkout da API
+        uses: actions/checkout@v7
+        with:
+          repository: EBAC-QE/server-gms
+          path: projetos/server-gms
+      - name: Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 24
+      - name: Instala o site e a API
+        run: |
+          npm ci --prefix projetos/golden-movie-studio
+          npm ci --prefix projetos/server-gms
+      # Install dependencies with caching
+      # and run all Cypress tests
+      - name: Cypress run
+        uses: cypress-io/github-action@v7
+        with:
+          browser: chrome
+      - name: Salva prints e vídeos
+        if: always()
+        uses: actions/upload-artifact@v7
+        with:
+          name: cypress-resultados
+          path: |
+            cypress/screenshots
+            cypress/videos
+          if-no-files-found: ignore
